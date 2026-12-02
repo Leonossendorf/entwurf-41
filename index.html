@@ -25,7 +25,8 @@
         <li><a href="#anliegen">Anliegen</a></li>
         <li><a href="#zeiten">Sprechzeiten</a></li>
         <li><a href="#notdienst">Notdienst</a></li>
-        <li><a href="#praxis">Praxis &amp; Team</a></li>
+        <li><a href="#praxis">Praxis</a></li>
+        <li><a href="#team">Ärzteteam</a></li>
         <li><a href="#karriere">Karriere</a></li>
       </ul>
     </nav>
@@ -89,7 +90,7 @@
       <source type="image/webp" srcset="img/team-900.webp 900w, img/team-1600.webp 1600w" sizes="(min-width: 960px) 52vw, 100vw">
       <img src="img/team-1600.jpg" srcset="img/team-900.jpg 900w, img/team-1600.jpg 1600w" sizes="(min-width: 960px) 52vw, 100vw" width="1600" height="1417" alt="Elf Ärztinnen und Ärzte der Praxis stehen lächelnd vor einer Holzwand mit einem runden Kletternetz-Fenster und Birkenstämmen.">
     </picture>
-    <figcaption>Das Ärzteteam in der Praxis</figcaption>
+    <figcaption>Das Ärzteteam in der Praxis · <a href="#team">Alle kennenlernen</a></figcaption>
   </figure>
 </section>
 
@@ -391,21 +392,159 @@
   </div>
 
   <div class="team" id="team">
-    <h3>Unsere Ärztinnen und Ärzte</h3>
-    <ul class="team__liste" role="list">
-      <li><strong>Dr. med. Moudjahid Abu Tair</strong><span>Facharzt für Kinder- und Jugendmedizin, Kinderpneumologie, Allergologie</span></li>
-      <li><strong>Teresa Bünz</strong><span>Fachärztin für Kinder- und Jugendmedizin, Kinder-Gastroenterologie</span></li>
-      <li><strong>Kathrin Bien</strong><span>Fachärztin für Kinder- und Jugendmedizin, Psychosomatische Grundversorgung</span></li>
-      <li><strong>Dagmar Ruf</strong><span>Fachärztin für Kinder- und Jugendmedizin</span></li>
-      <li><strong>Dr. med. Jaane Temme</strong><span>Fachärztin für Kinder- und Jugendmedizin</span></li>
-      <li><strong>Mareike Wittenbrink</strong><span>Fachärztin für Kinder- und Jugendmedizin</span></li>
-      <li><strong>Dr. med. Benjamin Spenner</strong><span>Facharzt für Kinder- und Jugendmedizin, Allergologie</span></li>
-      <li><strong>Anna Heuring</strong><span>Fachärztin für Kinder- und Jugendmedizin</span></li>
-      <li><strong>Dr. med. Nora Brüggemeier</strong><span>Ärztin in Weiterbildung</span></li>
-      <li><strong>Laura Helker</strong><span>Ärztin in Weiterbildung</span></li>
-      <li><strong>Dr. med. Johanna Werk</strong><span>Ärztin in Weiterbildung</span></li>
+    <h3 id="team-titel">Unsere Ärztinnen und Ärzte</h3>
+    <p class="team__hinweis">Tippen Sie auf ein Foto, dann dreht sich die Karte um.</p>
+    <div class="leinen">
+    <ul class="leine" role="list" aria-labelledby="team-titel">
+      <li class="arzt">
+        <button type="button" class="arzt__karte" aria-expanded="false" aria-controls="arzt-abu-tair">
+          <span class="arzt__vorne">
+            <img src="img/aerzte/abu-tair.webp" width="420" height="420" loading="lazy" alt="">
+            <span class="arzt__name">Dr. med. Moudjahid Abu Tair</span>
+            <span class="arzt__stich">Praxisinhaber · Lunge &amp; Allergien</span>
+          </span>
+        </button>
+        <div class="arzt__hinten" id="arzt-abu-tair">
+          <p class="arzt__name">Dr. med. Moudjahid Abu Tair</p>
+          <ul role="list"><li>Kinderlungenarzt und Allergologe</li><li>Übernahm Borghorst 2014, Ochtrup 2017</li><li>Aus Ahaus, fünf Kinder</li></ul>
+        </div>
+      </li>
+      <li class="arzt">
+        <button type="button" class="arzt__karte" aria-expanded="false" aria-controls="arzt-buenz">
+          <span class="arzt__vorne">
+            <img src="img/aerzte/buenz.webp" width="420" height="420" loading="lazy" alt="">
+            <span class="arzt__name">Teresa Bünz</span>
+            <span class="arzt__stich">Praxisinhaberin · Magen &amp; Darm</span>
+          </span>
+        </button>
+        <div class="arzt__hinten" id="arzt-buenz">
+          <p class="arzt__name">Teresa Bünz</p>
+          <ul role="list"><li>Kinder-Gastroenterologin</li><li>Seit 2019 hier, seit 2021 Mitinhaberin</li><li>Aus Hildesheim, drei Kinder</li></ul>
+        </div>
+      </li>
+      <li class="arzt">
+        <button type="button" class="arzt__karte" aria-expanded="false" aria-controls="arzt-bien">
+          <span class="arzt__vorne">
+            <img src="img/aerzte/bien.webp" width="420" height="420" loading="lazy" alt="">
+            <span class="arzt__name">Kathrin Bien</span>
+            <span class="arzt__stich">Psychosomatik</span>
+          </span>
+        </button>
+        <div class="arzt__hinten" id="arzt-bien">
+          <p class="arzt__name">Kathrin Bien</p>
+          <ul role="list"><li>Psychosomatische Grundversorgung</li><li>Bald auch Trainerin für Asthma und Neurodermitis</li><li>Drei Kinder</li></ul>
+        </div>
+      </li>
+      <li class="arzt">
+        <button type="button" class="arzt__karte" aria-expanded="false" aria-controls="arzt-ruf">
+          <span class="arzt__vorne">
+            <img src="img/aerzte/ruf.webp" width="420" height="420" loading="lazy" alt="">
+            <span class="arzt__name">Dagmar Ruf</span>
+            <span class="arzt__stich">Kinder- und Jugendmedizin</span>
+          </span>
+        </button>
+        <div class="arzt__hinten" id="arzt-ruf">
+          <p class="arzt__name">Dagmar Ruf</p>
+          <ul role="list"><li>Fachärztin für Kinder- und Jugendmedizin</li></ul>
+        </div>
+      </li>
+      <li class="arzt">
+        <button type="button" class="arzt__karte" aria-expanded="false" aria-controls="arzt-temme">
+          <span class="arzt__vorne">
+            <img src="img/aerzte/temme.webp" width="420" height="420" loading="lazy" alt="">
+            <span class="arzt__name">Dr. med. Jaane Temme</span>
+            <span class="arzt__stich">Lunge &amp; Allergien</span>
+          </span>
+        </button>
+        <div class="arzt__hinten" id="arzt-temme">
+          <p class="arzt__name">Dr. med. Jaane Temme</p>
+          <ul role="list"><li>Gelernte Kinderkrankenpflegerin</li><li>Weiterbildung Lunge und Allergien</li><li>Seit 2023 hier, zwei Töchter</li></ul>
+        </div>
+      </li>
+      <li class="arzt">
+        <button type="button" class="arzt__karte" aria-expanded="false" aria-controls="arzt-wittenbrink">
+          <span class="arzt__vorne">
+            <img src="img/aerzte/wittenbrink.webp" width="420" height="420" loading="lazy" alt="">
+            <span class="arzt__name">Mareike Wittenbrink</span>
+            <span class="arzt__stich">Von Anfang an dabei</span>
+          </span>
+        </button>
+        <div class="arzt__hinten" id="arzt-wittenbrink">
+          <p class="arzt__name">Mareike Wittenbrink</p>
+          <ul role="list"><li>Seit 2014 dabei, Fachärztin seit 2017</li><li>Freiwilligenjahr in São Paulo</li><li>Zwei Kinder</li></ul>
+        </div>
+      </li>
     </ul>
+    <ul class="leine leine--zwei" role="list" aria-labelledby="team-titel">
+      <li class="arzt">
+        <button type="button" class="arzt__karte" aria-expanded="false" aria-controls="arzt-spenner">
+          <span class="arzt__vorne">
+            <img src="img/aerzte/spenner.webp" width="420" height="420" loading="lazy" alt="">
+            <span class="arzt__name">Dr. med. Benjamin Spenner</span>
+            <span class="arzt__stich">Allergologie</span>
+          </span>
+        </button>
+        <div class="arzt__hinten" id="arzt-spenner">
+          <p class="arzt__name">Dr. med. Benjamin Spenner</p>
+          <ul role="list"><li>Allergologe seit 2025</li><li>Früher auf der Neugeborenen-Intensivstation</li><li>Als Kind und Jugendlicher bei den Pfadfindern</li></ul>
+        </div>
+      </li>
+      <li class="arzt">
+        <button type="button" class="arzt__karte" aria-expanded="false" aria-controls="arzt-heuring">
+          <span class="arzt__vorne">
+            <img src="img/aerzte/heuring.webp" width="420" height="420" loading="lazy" alt="">
+            <span class="arzt__name">Anna Heuring</span>
+            <span class="arzt__stich">Kinder- und Jugendmedizin</span>
+          </span>
+        </button>
+        <div class="arzt__hinten" id="arzt-heuring">
+          <p class="arzt__name">Anna Heuring</p>
+          <ul role="list"><li>Fachärztin für Kinder- und Jugendmedizin</li></ul>
+        </div>
+      </li>
+      <li class="arzt">
+        <button type="button" class="arzt__karte" aria-expanded="false" aria-controls="arzt-brueggemeier">
+          <span class="arzt__vorne">
+            <img src="img/aerzte/brueggemeier.webp" width="420" height="420" loading="lazy" alt="">
+            <span class="arzt__name">Dr. med. Nora Brüggemeier</span>
+            <span class="arzt__stich">in Weiterbildung</span>
+          </span>
+        </button>
+        <div class="arzt__hinten" id="arzt-brueggemeier">
+          <p class="arzt__name">Dr. med. Nora Brüggemeier</p>
+          <ul role="list"><li>In Weiterbildung zur Kinderärztin</li><li>Vorher in der Pflege</li><li>Seit 2023 hier, eine Tochter</li></ul>
+        </div>
+      </li>
+      <li class="arzt">
+        <button type="button" class="arzt__karte" aria-expanded="false" aria-controls="arzt-helker">
+          <span class="arzt__vorne">
+            <img src="img/aerzte/helker.webp" width="420" height="420" loading="lazy" alt="">
+            <span class="arzt__name">Laura Helker</span>
+            <span class="arzt__stich">in Weiterbildung</span>
+          </span>
+        </button>
+        <div class="arzt__hinten" id="arzt-helker">
+          <p class="arzt__name">Laura Helker</p>
+          <ul role="list"><li>In Weiterbildung zur Kinderärztin</li></ul>
+        </div>
+      </li>
+      <li class="arzt">
+        <button type="button" class="arzt__karte" aria-expanded="false" aria-controls="arzt-werk">
+          <span class="arzt__vorne">
+            <img src="img/aerzte/werk.webp" width="420" height="420" loading="lazy" alt="">
+            <span class="arzt__name">Dr. med. Johanna Werk</span>
+            <span class="arzt__stich">zurzeit in Elternzeit</span>
+          </span>
+        </button>
+        <div class="arzt__hinten" id="arzt-werk">
+          <p class="arzt__name">Dr. med. Johanna Werk</p>
+          <ul role="list"><li>Fachärztin seit 2026</li><li>Zurzeit in Elternzeit</li><li>Tennis, Stricken, Reisen</li></ul>
+        </div>
+      </li>
+    </ul>
+    </div>
     <p class="team__mfa">Dazu 18 Medizinische Fachangestellte und 2 Auszubildende an der Anmeldung, im Labor und bei den Vorsorgen. <a href="team.html">Das ganze Team</a></p>
+    <p class="klein team__quelle">Fotos und Angaben von der <a href="https://www.kinderaerzte-borghorst.de/team/" rel="noopener" target="_blank">bisherigen Teamseite<span class="sr"> (neues Fenster)</span></a>.</p>
   </div>
 </section>
 

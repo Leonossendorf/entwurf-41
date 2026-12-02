@@ -199,3 +199,18 @@
     els.forEach(function(el,i){var r=el.getBoundingClientRect(); if(r.top<window.innerHeight) return; el.classList.add('zeigen'); el.style.transitionDelay=((i%5)*60)+'ms'; io.observe(el);});
   }
 })();
+
+/* Ärzteteam: Karte umdrehen, immer nur eine offen */
+(function(){
+  var karten=[].slice.call(document.querySelectorAll('.arzt__karte'));
+  karten.forEach(function(k){
+    k.addEventListener('click',function(){
+      var auf=k.getAttribute('aria-expanded')!=='true';
+      karten.forEach(function(x){x.setAttribute('aria-expanded','false');});
+      k.setAttribute('aria-expanded',auf?'true':'false');
+    });
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') karten.forEach(function(x){x.setAttribute('aria-expanded','false');});
+  });
+})();
