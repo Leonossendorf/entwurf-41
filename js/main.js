@@ -33,39 +33,49 @@
   function uhr(min){return Math.floor(min/60)+':'+String(min%60).padStart(2,'0');}
   function istFeiertag(j){return FEIERTAGE.indexOf(iso(j.y,j.m,j.d))>-1;}
   function blocks(plan,wd,feiertag){return feiertag?[]:(plan[wd]||[]);}
+  // Ausnahmen wie Ferien: eine Liste (window.PRAXIS_AUSNAHMEN), k = Standort oder leer für alle
+  var AUSNAHMEN=window.PRAXIS_AUSNAHMEN||{};
+  function frei(j,k){
+    var s=iso(j.y,j.m,j.d);
+    if(istFeiertag(j)||(AUSNAHMEN.alle||[]).indexOf(s)>-1) return true;
+    var l=(k&&AUSNAHMEN.standort&&AUSNAHMEN.standort[k])||[];
+    for(var i=0;i<l.length;i++){if(s>=l[i][0]&&s<=l[i][1]) return true;}
+    return false;
+  }
 
-  // Nächster offener Termin ab morgen (max. 10 Tage)
-  function naechste(plan,j){
-    for(var i=1;i<=10;i++){
+  // Nächster offener Termin ab morgen (max. 28 Tage)
+  function naechste(plan,j,k){
+    for(var i=1;i<=28;i++){
       var dt=new Date(Date.UTC(j.y,j.m-1,j.d+i));
       var jj={y:dt.getUTCFullYear(),m:dt.getUTCMonth()+1,d:dt.getUTCDate(),wd:dt.getUTCDay()};
-      var bl=blocks(plan,jj.wd,istFeiertag(jj));
-      if(bl.length){return {tag:(i===1?'morgen':TAGNAME[jj.wd]),ab:uhr(bl[0][0])};}
+      var bl=blocks(plan,jj.wd,frei(jj,k));
+      if(bl.length){return {tag:(i===1?'morgen':(i<7?TAGNAME[jj.wd]:TAGNAME[jj.wd]+', '+jj.d+'. '+MONAT[jj.m-1])),ab:uhr(bl[0][0])};}
     }
     return null;
   }
-  function status(plan,j){
-    var bl=blocks(plan,j.wd,istFeiertag(j));
+  function status(plan,j,k){
+    var bl=blocks(plan,j.wd,frei(j,k));
     for(var i=0;i<bl.length;i++){
       if(j.min>=bl[i][0]&&j.min<bl[i][1]) return {offen:true,wort:'geöffnet',rest:' bis '+uhr(bl[i][1])};
       if(j.min<bl[i][0]) return {offen:false,wort:(i===0?'öffnet':'Mittagspause'),rest:(i===0?' heute um ':' bis ')+uhr(bl[i][0])};
     }
-    var n=naechste(plan,j);
+    var n=naechste(plan,j,k);
     return {offen:false,wort:'geschlossen',rest:(n?', wieder '+n.tag+' ab '+n.ab:'')};
   }
 
   function aktualisieren(){
     var j=jetztBerlin(), feiertag=istFeiertag(j);
     var datum=document.querySelector('[data-heute-datum]');
-    if(datum) datum.textContent=TAGNAME[j.wd]+', '+j.d+'. '+MONAT[j.m-1]+(feiertag?' (Feiertag)':'');
+    var anlass=(AUSNAHMEN.namen||{})[iso(j.y,j.m,j.d)];
+    if(datum) datum.textContent=TAGNAME[j.wd]+', '+j.d+'. '+MONAT[j.m-1]+(anlass?' ('+anlass+')':(feiertag?' (Feiertag)':''));
     var allesZu=true;
     Object.keys(ZEITEN).forEach(function(k){
-      var s=status(ZEITEN[k].tage,j); if(s.offen) allesZu=false;
+      var s=status(ZEITEN[k].tage,j,k); if(s.offen) allesZu=false;
       var li=document.querySelector('[data-standort="'+k+'"] [data-status]');
       if(li){li.innerHTML='';var st=document.createElement('strong');st.textContent=s.wort;li.appendChild(st);li.appendChild(document.createTextNode(s.rest));li.classList.toggle('ist-zu',!s.offen);}
       var kart=document.querySelector('[data-jetzt="'+k+'"]');
       if(kart){var tx=(s.offen?'Jetzt geöffnet':s.wort.charAt(0).toUpperCase()+s.wort.slice(1))+s.rest;kart.textContent=tx;kart.classList.toggle('offen',s.offen);}
-      document.querySelectorAll('#zeiten-'+k+' tr[data-tag]').forEach(function(tr){tr.classList.toggle('heute',+tr.dataset.tag===j.wd&&!feiertag);});
+      document.querySelectorAll('#zeiten-'+k+' tr[data-tag]').forEach(function(tr){tr.classList.toggle('heute',+tr.dataset.tag===j.wd&&!frei(j,k));});
     });
     var zu=document.querySelector('[data-zu-hinweis]'); if(zu) zu.hidden=!allesZu;
 
@@ -88,6 +98,14 @@
     document.querySelectorAll('.notkarte').forEach(function(k){k.classList.toggle('ist-jetzt',karte&&k.id===karte);});
   }
   aktualisieren(); setInterval(aktualisieren,60000);
+
+  /* ---------- Hinweise mit Zeitraum: sichtbar von data-von bis data-bis, zum Zeigen auch mit ?banner=an ---------- */
+  (function(){
+    var j=jetztBerlin(), heute=iso(j.y,j.m,j.d), immer=/[?&]banner=an/.test(location.search);
+    document.querySelectorAll('[data-von][data-bis]').forEach(function(el){
+      el.hidden=!(immer||(heute>=el.dataset.von&&heute<=el.dataset.bis));
+    });
+  })();
 
   /* ---------- Vorsorge-Rechner (Zeitangaben wie in der Online-Buchung der Praxis) ---------- */
   // typ 'um': empfohlen um dieses Alter; typ 'von': Zeitraum

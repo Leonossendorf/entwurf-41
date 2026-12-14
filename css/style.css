@@ -418,3 +418,57 @@ html[data-ruhe="1"] .zeigen{opacity:1;transform:none}
 .unterseite{max-width:48rem;min-height:55vh}
 .hinweis-entwurf{background:var(--birke);border-left:6px solid var(--birke-3);padding:1rem 1.2rem;border-radius:10px}
 .leicht p{font-size:1.25em;line-height:1.7;margin-bottom:.8em}
+
+/* ===== Aktueller Hinweis und Abschnitt Weihnachten (zeitlich gesteuert über data-von / data-bis) ===== */
+.hinweis-rahmen[hidden],.weihnachten[hidden]{display:none}
+.hinweis{display:block;background:#fff6df;border-bottom:1px solid var(--birke-2);color:var(--tinte);text-decoration:none}
+.hinweis__innen{position:relative;max-width:var(--max);margin:0 auto;padding:.75rem 1.25rem .8rem 6.6rem;min-height:60px;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.2rem}
+.hinweis__sterne{position:absolute;left:1.25rem;top:0;width:4.6rem;height:auto;overflow:visible}
+.hinweis__text strong{font-family:"Figtree",sans-serif;font-weight:800}
+.hinweis__mehr{margin-left:auto;display:inline-flex;align-items:center;gap:.4rem;min-height:40px;padding:.3rem 1rem;border-radius:999px;background:var(--tinte);color:#fff;font:700 .95rem/1.2 "Figtree",sans-serif;white-space:nowrap}
+.hinweis:hover .hinweis__mehr{background:#000}
+.hinweis:focus-visible{outline:3px solid var(--fokus);outline-offset:-4px}
+.stern{transform-box:fill-box;transform-origin:50% 0;animation:pendeln 5s ease-in-out infinite alternate}
+.stern--2{animation-duration:6.2s;animation-delay:-2s}.stern--3{animation-duration:4.4s;animation-delay:-1s}
+@keyframes pendeln{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+
+.weihnachten{background:#fff6df;scroll-margin-top:70px;border-bottom:1px solid var(--birke-2)}
+.weihnachten__innen{max-width:var(--max);margin:0 auto;padding:3.4rem 1.25rem 3.2rem}
+.weihnachten__kopf{display:flex;justify-content:space-between;align-items:flex-start;gap:2rem}
+.weihnachten__unter{max-width:44rem;margin:.5rem 0 0;color:var(--tinte-2)}
+.weihnachten__sterne{width:8.5rem;flex:none;margin-top:-3.4rem;overflow:visible}
+.wtage{list-style:none;margin:1.8rem 0 .7rem;padding:0;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:.4rem}
+.wtag{background:#fff;border-radius:12px;padding:.5rem .15rem .6rem;text-align:center;font:700 .82rem/1.2 "Figtree",sans-serif;color:var(--tinte-2);box-shadow:0 1px 0 var(--birke-2)}
+.wtag b{display:block;font-size:1.25rem;color:var(--tinte);font-family:"Figtree",sans-serif}
+.wtag--frei{background:transparent;box-shadow:inset 0 0 0 1px var(--birke-2)}
+.wtag--frei b{color:var(--grau);font-weight:600}
+.wtag__punkte{display:flex;justify-content:center;gap:4px;margin-top:.4rem}
+.wtag__punkte i,.wlegende i{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid var(--f)}
+.wtag__punkte i.an,.wlegende i.an{background:var(--f)}
+.p1{--f:var(--orange)}.p2{--f:var(--gelb-tief)}.p3{--f:var(--gruen)}
+.wlegende{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:center;margin:0 0 1.8rem;font-size:.88rem;color:var(--tinte-2)}
+.wlegende span{display:inline-flex;align-items:center;gap:.4rem}
+.wlegende__text{color:var(--grau)}
+.wkarten{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:1.2rem;align-items:stretch}
+.wkarten .ortkarte h3{margin:0 0 .7rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.wkarten .ortkarte p{margin:0 0 .5rem}
+.wliste{list-style:none;margin:0 0 1.1rem;padding:0}
+.wliste li{padding:.45rem 0;border-bottom:1px solid #eee6d6}
+.wliste strong{display:block;font-family:"Figtree",sans-serif}
+.wkarten .knopf{margin-top:auto;align-self:flex-start}
+.wfuss{margin:1.6rem 0 .8rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 1.5rem;background:#fff;border-radius:var(--radius);padding:1rem 1.3rem;box-shadow:0 1px 0 var(--birke-2)}
+.wfuss p{margin:0;max-width:46rem}
+html[data-kontrast="1"] .hinweis,html[data-kontrast="1"] .weihnachten{background:#fff}
+html[data-kontrast="1"] .wtag,html[data-kontrast="1"] .wfuss{border:2px solid #000}
+@media (max-width:900px){
+  .wkarten{grid-template-columns:1fr}
+  .weihnachten__sterne{width:6rem;margin-top:-3.4rem}
+}
+@media (max-width:760px){
+  .hinweis__innen{padding:.7rem 1rem .8rem 4.9rem;min-height:0}
+  .hinweis__sterne{left:.8rem;width:3.6rem}
+  .hinweis__mehr{margin-left:0}
+  .weihnachten__innen{padding:2.8rem 1rem 2.6rem}
+  .wtage{grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem}
+  .wfuss{padding:1rem}
+}
