@@ -427,7 +427,7 @@ html[data-ruhe="1"] .zeigen{opacity:1;transform:none}
 
 /* ===== Aktueller Hinweis und Abschnitt Weihnachten (zeitlich gesteuert über data-von / data-bis) ===== */
 .hinweis-rahmen[hidden],.weihnachten[hidden]{display:none}
-.hinweis{display:block;background:#fff6df;border-bottom:1px solid var(--birke-2);color:var(--tinte);text-decoration:none}
+.hinweis{display:block;background:#d8eee1;color:var(--tinte);text-decoration:none}
 .hinweis__innen{position:relative;max-width:var(--max);margin:0 auto;padding:.75rem 1.25rem .8rem 6.6rem;min-height:60px;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.2rem}
 .hinweis__sterne{position:absolute;left:1.25rem;top:0;width:4.6rem;height:auto;overflow:visible}
 .hinweis__text strong{font-family:"Figtree",sans-serif;font-weight:800}
@@ -465,6 +465,7 @@ html[data-ruhe="1"] .zeigen{opacity:1;transform:none}
 .wfuss{margin:1.6rem 0 .8rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 1.5rem;background:#fff;border-radius:var(--radius);padding:1rem 1.3rem;box-shadow:0 1px 0 var(--birke-2)}
 .wfuss p{margin:0;max-width:46rem}
 html[data-kontrast="1"] .hinweis,html[data-kontrast="1"] .weihnachten{background:#fff}
+html[data-kontrast="1"] .hinweis{border-bottom:2px solid #000}
 html[data-kontrast="1"] .wtag,html[data-kontrast="1"] .wfuss{border:2px solid #000}
 @media (max-width:900px){
   .wkarten{grid-template-columns:1fr}
