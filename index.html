@@ -120,11 +120,15 @@
       <div class="weg__inhalt">
         <div class="u-rechner">
           <form class="u-rechner__form" id="u-rechner" novalidate>
-            <label for="geburt">Wann ist Ihr Kind geboren?</label>
-            <div class="u-rechner__zeile">
-              <input type="date" id="geburt" name="geburt" autocomplete="off" aria-describedby="geburt-hilfe">
-              <button class="knopf" type="submit">Vorsorge anzeigen</button>
-            </div>
+            <fieldset class="u-rechner__datum" aria-describedby="geburt-hilfe">
+              <legend>Wann ist Ihr Kind geboren?</legend>
+              <div class="u-rechner__zeile">
+                <label class="u-feld"><span>Tag</span><select id="geb-tag" name="tag" autocomplete="off"><option value="">Tag</option></select></label>
+                <label class="u-feld u-feld--monat"><span>Monat</span><select id="geb-monat" name="monat" autocomplete="off"><option value="">Monat</option></select></label>
+                <label class="u-feld"><span>Jahr</span><select id="geb-jahr" name="jahr" autocomplete="off"><option value="">Jahr</option></select></label>
+                <button class="knopf" type="submit">Vorsorge anzeigen</button>
+              </div>
+            </fieldset>
             <p class="klein" id="geburt-hilfe">Das Datum bleibt auf Ihrem Gerät und wird nirgends gespeichert.</p>
           </form>
           <div class="u-rechner__ergebnis" id="u-ergebnis" aria-live="polite"></div>

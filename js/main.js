@@ -128,11 +128,20 @@
   function plus(g,o){var d=new Date(g.getTime());if(o.w)d.setDate(d.getDate()+7*o.w);if(o.m)d.setMonth(d.getMonth()+o.m);return d;}
   function fmt(d){return d.getDate()+'. '+MONAT[d.getMonth()]+' '+d.getFullYear();}
   var form=document.getElementById('u-rechner'), erg=document.getElementById('u-ergebnis');
+  // Geburtsdatum als drei Auswahlfelder: Tag, Monat, Jahr (nur die letzten 21 Jahre, keine Tippfehler möglich)
+  var selTag=document.getElementById('geb-tag'), selMonat=document.getElementById('geb-monat'), selJahr=document.getElementById('geb-jahr');
+  function wahl(sel,wert,text){var o=document.createElement('option');o.value=wert;o.textContent=text;sel.appendChild(o);}
+  if(selTag&&selMonat&&selJahr){
+    for(var t=1;t<=31;t++) wahl(selTag,t,t+'.');
+    MONAT.forEach(function(m,i){wahl(selMonat,i+1,m);});
+    var dieses=jetztBerlin().y; for(var y=dieses;y>=dieses-21;y--) wahl(selJahr,y,y);
+  }
   if(form){form.addEventListener('submit',function(e){
     e.preventDefault();
-    var v=document.getElementById('geburt').value; erg.innerHTML='';
-    if(!v){erg.textContent='Bitte wählen Sie das Geburtsdatum aus.';return;}
-    var g=new Date(v+'T12:00:00'), heute=new Date(); heute.setHours(12,0,0,0);
+    var t=+selTag.value, m=+selMonat.value, y=+selJahr.value; erg.innerHTML='';
+    if(!t||!m||!y){erg.textContent='Bitte wählen Sie Tag, Monat und Jahr aus.';return;}
+    var g=new Date(y,m-1,t,12,0,0), heute=new Date(); heute.setHours(12,0,0,0);
+    if(g.getMonth()!==m-1){erg.textContent='Dieses Datum gibt es nicht. Bitte prüfen Sie den Tag.';return;}
     if(g>heute){erg.textContent='Das Datum liegt in der Zukunft. Bitte prüfen Sie die Eingabe.';return;}
     var gefunden=null;
     for(var i=0;i<US.length;i++){
