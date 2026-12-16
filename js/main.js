@@ -72,7 +72,7 @@
     Object.keys(ZEITEN).forEach(function(k){
       var s=status(ZEITEN[k].tage,j,k); if(s.offen) allesZu=false;
       var li=document.querySelector('[data-standort="'+k+'"] [data-status]');
-      if(li){li.innerHTML='';var st=document.createElement('strong');st.textContent=s.wort;li.appendChild(st);li.appendChild(document.createTextNode(s.rest));li.classList.toggle('ist-zu',!s.offen);}
+      if(li){li.innerHTML='';var st=document.createElement('strong');st.textContent=s.wort;li.appendChild(st);li.appendChild(document.createTextNode(s.rest.replace(/^, /,' ')));li.classList.toggle('ist-zu',!s.offen);}
       var kart=document.querySelector('[data-jetzt="'+k+'"]');
       if(kart){var tx=(s.offen?'Jetzt geöffnet':s.wort.charAt(0).toUpperCase()+s.wort.slice(1))+s.rest;kart.textContent=tx;kart.classList.toggle('offen',s.offen);}
       document.querySelectorAll('#zeiten-'+k+' tr[data-tag]').forEach(function(tr){tr.classList.toggle('heute',+tr.dataset.tag===j.wd&&!frei(j,k));});
