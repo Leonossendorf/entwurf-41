@@ -57,7 +57,7 @@
     var bl=blocks(plan,j.wd,frei(j,k));
     for(var i=0;i<bl.length;i++){
       if(j.min>=bl[i][0]&&j.min<bl[i][1]) return {offen:true,wort:'geöffnet',rest:' bis '+uhr(bl[i][1])};
-      if(j.min<bl[i][0]) return {offen:false,wort:(i===0?'öffnet':'Mittagspause'),rest:(i===0?' heute um ':' bis ')+uhr(bl[i][0])};
+      if(j.min<bl[i][0]) return i===0?{offen:false,wort:'geschlossen',rest:', ab '+uhr(bl[i][0])+' geöffnet'}:{offen:false,wort:'Mittagspause',rest:' bis '+uhr(bl[i][0])};
     }
     var n=naechste(plan,j,k);
     return {offen:false,wort:'geschlossen',rest:(n?', wieder '+n.tag+' ab '+n.ab:'')};
@@ -68,16 +68,16 @@
     var datum=document.querySelector('[data-heute-datum]');
     var anlass=(AUSNAHMEN.namen||{})[iso(j.y,j.m,j.d)];
     if(datum) datum.textContent=TAGNAME[j.wd]+', '+j.d+'. '+MONAT[j.m-1]+(anlass?' ('+anlass+')':(feiertag?' (Feiertag)':''));
-    var allesZu=true;
+    var allesZu=true, pause=false;
     Object.keys(ZEITEN).forEach(function(k){
-      var s=status(ZEITEN[k].tage,j,k); if(s.offen) allesZu=false;
+      var s=status(ZEITEN[k].tage,j,k); if(s.offen) allesZu=false; if(s.wort==='Mittagspause') pause=true;
       var li=document.querySelector('[data-standort="'+k+'"] [data-status]');
       if(li){li.innerHTML='';var st=document.createElement('strong');st.textContent=s.wort;li.appendChild(st);li.appendChild(document.createTextNode(s.rest.replace(/^, /,' ')));li.classList.toggle('ist-zu',!s.offen);}
       var kart=document.querySelector('[data-jetzt="'+k+'"]');
       if(kart){var tx=(s.offen?'Jetzt geöffnet':s.wort.charAt(0).toUpperCase()+s.wort.slice(1))+s.rest;kart.textContent=tx;kart.classList.toggle('offen',s.offen);}
       document.querySelectorAll('#zeiten-'+k+' tr[data-tag]').forEach(function(tr){tr.classList.toggle('heute',+tr.dataset.tag===j.wd&&!frei(j,k));});
     });
-    var zu=document.querySelector('[data-zu-hinweis]'); if(zu) zu.hidden=!allesZu;
+    var zu=document.querySelector('[data-zu-hinweis]'); if(zu) zu.hidden=!allesZu||pause;
 
     // Telefon
     var t=status(TELEFON,j);
